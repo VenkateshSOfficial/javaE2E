@@ -1,0 +1,62 @@
+Arrays :
+======================
+1. introduction
+2. array declaration
+3. array creation
+4. array initialization
+5. array declaration, creation and initialization in a single line
+6. length vs length()
+7. anonymous Arrays
+8. array element assignments
+9. array variable assignments 
+
+
+Introduction : 
+=======================
+1. array is an indexed collection of fixed number of homogeneous data elements
+2. fixed number -> size is fixed cannot vary during runtime
+3. homogeneous elements -> same datatype 
+4. The main adv of arrays is we can represent huge number of values by using single variables
+so that readability of the code will be improved
+5. But the main disadvantage of arrays is fixed in size and homogeneous elements
+6. once array created no chance of increasing or decreasing the size based on our requirement.
+
+Array declaration : 
+=====================
+one dimentional array declaration : 
+-----------------------------------
+int[] x; ----> always recommended 
+
+At the time of declaration we can't specify the size, otherwise we will get
+compile time error
+
+two dimentional array declaration : 
+----------------------------------
+int[][] x;  -----> always recommended
+
+If we want to specify dimension before the variable, that facility is applicable only for 1st variable 
+in a declaration.
+If we are trying to apply for next variable onwards we will get compile time error
+
+three dimentional array declaration :
+-------------------------------------
+int[][][] a; -> always recommended
+
+Array creation :
+=============================
+
+int[] a=new int[3];
+1) Every array in Java is an Object only.
+2) Hence we can create arrays using new operator.
+
+For every array type corresponding class are available and these are part of java language
+and not available to the programmer level.
+
+
+loop holes :
+================
+1. At the time of array creation, we must specify the size.
+2. If we are trying to specify array size with some negative int value then we will get runtime
+   exception saying negative array size exception.
+3. To specify array size, allowed data types are byte, short, char and int.
+   By mistake if we specify any other datatypes then we will get compile time error

@@ -85,3 +85,11 @@ O/P :
 We can assign intergral literal directly to floating point variables and that integral  literal
 can be specified either in decimal or octal or hexadecimal forms 
 We can specify floating point literal in exponential form (scientfic notation)
+
+char :
+============
+char ch='a'
+
+We can specify char literal as integral literal, which represents unicode value of the character
+and that integral literal can be specified by decimal, octal, hexadecimal forms
+But allowed range is 0 to 65,535.
