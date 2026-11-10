@@ -60,3 +60,55 @@ loop holes :
    exception saying negative array size exception.
 3. To specify array size, allowed data types are byte, short, char and int.
    By mistake if we specify any other datatypes then we will get compile time error
+
+
+
+int[][] x=new int[3][];
+
+array declaration, creation and initialization (in a single line):
+==================================================================
+
+int [] x; -> declaration
+x=new int[3]; ->creation
+x[0]=10;
+x[1]=20;
+x[2]=30;
+above are initialization
+
+We can declare, create and initialize an array in a single
+
+int[] x={10,20,30}; ===> all in single line
+char[] ch={'a','e','i','o','u'}
+String[] str={"aa","bbb","cccc","ddddd"}
+
+int[][] val={{10,20},{30,40}};
+
+length vs length()
+===================
+length -> final valiable applicable for arrays
+       -> length represents the size of the array
+       ref ex in programs folder (LearnLength.java)
+
+length() -> final method applicable for String objects
+         -> returns number of characters present in the string
+         ref ex in programs folder (LearnLengthString.java)
+
+in multi-dimentional arrays, length variable represents only base size, but not total size.
+
+anonymous arrays :
+==================
+just for instance use, only once
+ref ex in programs folder (AnonymousArrays.java)
+
+Array variable assignments : 
+=============================
+case 1 : element level promotions are not applicable at array level
+       ex : char element can be promoted to int type
+            where as char array cannot be promoted to int array
+
+            int[] x={10,20,30,40};
+            char[] ch={'a','b','c','d'};
+
+            
+When ever we are assigning one array to another array, internal elements won't be copied
+Just reference variables will be assigned.
