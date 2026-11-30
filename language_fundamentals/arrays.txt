@@ -112,3 +112,4 @@ case 1 : element level promotions are not applicable at array level
             
 When ever we are assigning one array to another array, internal elements won't be copied
 Just reference variables will be assigned.
+
