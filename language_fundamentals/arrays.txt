@@ -109,7 +109,79 @@ case 1 : element level promotions are not applicable at array level
             int[] x={10,20,30,40};
             char[] ch={'a','b','c','d'};
 
-            
+1. char -> int valid
+2. char[] -> int[] invalid
+3. int -> double valid      
+4. int[] -> double[] invalid
+5. float -> int invalid
+6. float[] -> int[] invalid 
+
+In case of Object type arrays, chil child class type array can be promoted parent class type array (refer 7 & 8)
+7. String -> Object valid
+8. String[] -> Object[] valid  
+
+Element level conversions and promotions are acceptable but array classes cannot be promoted and converted
+
+ 
+case 2 : 
+==========
+ int[] a={10,20,30,40,50,60}
+ int[] b={70,80}
+
+ a=b -> valid
+ b=a -> valid
+
 When ever we are assigning one array to another array, internal elements won't be copied
 Just reference variables will be assigned.
+
+case 3 : 
+When ever we are assigning one array to another array the dimentions must be matched.
+
+Ex : in the place of one dimentional int array we should provide one dimentional array only.
+     if we are trying to provide any other dimentions, then we will get compile time error
+
+Program 1 : 
+=================
+
+public class ArraysAssignment{
+    public static void main(String[] args){
+        int[][]a=new int[5][];
+        a[0]=new int[4][3];
+    }
+}
+
+Output : 
+--------
+ArraysAssignment.java:4: error: incompatible types: int[][] cannot be converted to int[]
+        a[0]=new int[4][3];
+             ^
+1 error
+
+Program 2 : 
+=================
+
+public class ArraysAssignment{
+    public static void main(String[] args){
+        int[][]a=new int[5][];
+        a[0]=10;
+    }
+}
+
+Output : 
+--------
+ArraysAssignment.java:4: error: incompatible types: int cannot be converted to int[]
+        a[0]=10;
+             ^
+1 error
+
+Note : 
+=======
+When ever we are assigning one array to another array, both dimentions and types must be matched.
+But sizes are not required to be matched
+
+Exam questions : 
+===================
+
+
+
 
