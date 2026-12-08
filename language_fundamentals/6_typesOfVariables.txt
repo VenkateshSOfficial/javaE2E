@@ -1,0 +1,142 @@
+Division 1 : 
+=============================
+Based on type of value represented by a variable, all variables are divided into 
+two types, 
+1. primitive variables
+========================
+Can be used to represent primitive values
+Ex : int x=10;
+
+2. Reference variables
+========================
+Can be used to refer objects 
+Ex : Student S=new Student();
+
+
+Division 2 : 
+=============================
+based on position of declaration and behaviour, all variables are divided into
+1. instance variables
+2. static variables
+3. local variables
+
+instance variables also called as object level variables or attribute
+----------------------------------------------------------------------
+1. The value of a variable which varies from Object to Object then its called instance variables.
+2. For every Object seperate copy of instance variables will be created.
+3. instance variables should be declared within the class directly,but outside of any method or block 
+or constructor
+4. At the time of Object creation, instance variables will be created.
+5. At the time of object destruction, instance variables will be destroyed
+6. scope of instance variable is as same as scope of object.
+7. Instance variables will be stored in heap memory as a part of object.
+8. Fot instance variables, jvm will always provide default values and we are not required to perform initialization explicitly
+
+
+How to access instance variables ?
+===================================
+1. We can't access instance variables directly from static area, but we can access using object reference.
+2. We can access instance variables directly from instance area.
+
+
+Example 1 : about instance variables
+=====================================
+ class Student{
+    String name;
+    int rollNo;
+ }
+
+ S1-> name : ravi
+      rollno : 1234
+
+ S2 -> name : durga
+       rollNo : 2345
+
+ S600 -> name : shiva
+         rollNo : 456
+
+Example 2 : instance acces
+===========================
+
+class Test{
+    int x=10;
+
+    public static void main(String[] args){
+        System.out.println(x);
+        // above we are trying to access an instance variable x from a static block (main method is a static method)
+        hence error -> non-static variable x cannot be referenced from a static context
+        System.out.println(x);
+                           ^
+        refer LearnInstanceVariables.java program
+    }
+}
+
+
+In the above program the instance variable x can be accessed inside a static method by creating an object reference to the class
+
+class Test{
+    int x=10;
+    public static void main(String[] args){
+        Test t=new Test(); // creating an object
+        System.out.println(t.x); // accessing the instance var x using the obj ref t
+    }
+}
+
+instance variables can be accessed directly inside a non static block or method
+
+class Test{
+    int x=10; // instance variable
+    public void m1(){  // non static method or block
+        System.out.println(x);
+    }
+}
+
+static variables :
+=======================
+1. If the value of a variable is not varied from object to object, then it is not recommended to declare variable 
+as instance variable.
+2. We have to declare such type of variables at class levels by using static modifier.
+3. In the case of instance variables, for every object a seperate copy will be created, but for static variables
+a single copy will be created at the class level and shared across all the objects.
+
+Static variables declaration : 
+================================
+1. static variables should be declared within the class directly, but outside of any method or block or constructor
+2. static variables will be created at the time of class loading and destroyed while the time of class unloading
+3. scope of static variables is same as scope of .class file.
+4. static variables will be stored in the method area.
+
+what happens when java Test executed ? 
+========================================
+1. start jvm
+2. create and start main thread
+3. locate Test.class file (main thread checks)
+
+4. load Test.class -> static variables creation
+
+5. execute main method
+
+6. unload Test.class file -> static variables destruction
+
+7. terminate main thread
+8. shutdown JVM 
+
+How to access static variables ?
+====================================
+1. static variables can be accessed either by using object reference or class name.But recommended
+   to use class name.
+2. within the same class it is not required to use class name, and we can access the variable directly
+3. we can access static variables directly from both instance and static areas.
+4. for static variables JVm will provide defeault values and we are not required to perform initialization explicitly
+5. static variables also called as class level variables or fields
+
+class Test{
+    static int x=10;
+    public static void main(String[] args){
+        Test t=new Test();
+        System.out.println(t.x);
+        System.out.println(Test.x);
+        System.out.println(x);
+    }
+}
+
