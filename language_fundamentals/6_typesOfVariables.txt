@@ -140,3 +140,196 @@ class Test{
     }
 }
 
+Local variables / temporary variables / stack variables / automatic variables :
+==============================================================================
+1. Sometimes to meet temporary requirements of the programmer we can declare variables
+   a. inside a method
+   b. inside a block
+   c. inside a constructor
+such type of variables are called local variables or temporary variables or stack variables or automatic variables
+
+2. Local variables will be stored in stack memory so called as stack variables
+3. Local variables will be created while executing the block in which we declared it. once block execution completes
+   automatically local variables will be destroyed.
+4. The scope of local variable is the block in which we declared it.
+5. For local variables JVM won't provide default values, compulsory we should perform initialization explicitly before using that variable
+   ie : if we are not using then it is not required to perform initialization.
+
+   class Test{
+    public static void main(String[] args){
+        int x;
+        sopln("hello");
+    }
+   }
+   The above will work as the o=non initialized variable X is not used any where
+
+   class Test{
+    public static void main(String[] args){
+        int x;
+        sopln(x);
+    }
+   }
+   The will throw compile time error stating "x might have not been initialized" as x is used.
+   It is highly recomended to perform initialization for local variables at the time of declaration atleast with default values.
+
+   The only applicable modifier for local variables is "final". B y mistake if we are trying to apply any other modifier then we 
+   will get compilwe time error.
+
+   ex : 
+
+   class Test{
+    public static void main(String[] args){
+        public int x=10;
+        private int x=20;
+        protected int x=30;
+        static int x=40;
+    }
+   }
+
+   any access modifier apart from final cannot be used for local variable, if used we will get compilte timeerror saying
+   "illegal start of expression"
+
+   class Test{
+    public static void main(String[] args){
+        final int x=10; // only the final is valid 
+    }
+   }
+
+   If we are not declaring with any modifier then by default it is default access modifier, but this rule is applicable
+   only for instance and static variables, but not for local variables.
+
+   conclusion summary : 
+   ====================
+   1. for instance and static variables JVM provides default values and not for local variables.Initialization is mandatory for local valriables.
+   2. instance and static variables can be accessed by multiple threads simultaneously and hence these are not thread safe.
+      instance variables -> part of object, single object can be accessed by multiple threads hence not thread safe
+      static variables -> one copy of static variabeles will be created and multiple threads access the same copy, hence not thread.
+      local variables -> for every thread a seperate copy will be created and hence this is thread safe.
+   3. every variable in java should be either instance or static or local.
+      every variable in java should be either primitive or reference.
+      hence various possible cominations of variables in java are.
+       
+       instance-primitive
+       instance-reference
+
+       static-primitive
+       static-reference
+
+       local-primitive
+       local-reference
+
+    ex : 
+    ====
+     class Test{
+        int x=10; -> instance-primitive variable
+        static String s="John"; -> static reference variable
+        public static void main(String[] args){
+            int[]y=new int[3]; -> local reference variable
+        }
+     }
+
+     Uninitialized arrays :
+     ========================
+
+     Ex : 1
+     ======
+
+     class Test{
+        int[] x;
+
+        public static void main(String[] args){
+            Test t=new Test();
+            System.out.println(t.x);
+            System.out.println(t.x[0]);
+        }
+     }
+     Output : 
+     ---------
+     null
+     nullPointerException
+
+     Ex : 2
+     =======
+     instance level
+
+     class Test{
+        int[] x=new int[3];
+
+        public static void main(String[] args){
+            Test t=new Test();
+            System.out.println(t.x);
+            System.out.println(t.x[0]);
+        }
+     }
+     Output : 
+     =========
+     [Iefg3444]
+     0
+
+
+    static level :
+    =======================
+    class Test{
+        static int[] x;
+        public static void main(String[] args){
+            System.out.println(x);
+            System.out.println(x[0]);
+        }
+    }
+    Output : 
+    ======================
+    null
+    nullPointerException
+
+
+    class Test{
+        static int[] x;
+        public static void main(String[] args){
+            System.out.println(x);
+            System.out.println(x[0]);
+        }
+    }
+
+    Output : 
+    ======================
+    [I@e2rr]
+    0
+
+    Local level : 
+    =============
+     class Test{
+        public static void main(String[] args){
+            int[] x;
+            System.out.println(x);
+            System.out.println(x[0]);
+
+            for both the above we get Compile time error : 
+            variable x might not be initialized
+        }
+    }
+    Output : 
+    ========
+    CE : variablle x might not be initialized
+
+     class Test{
+        public static void main(String[] args){
+            int[] x=new int[2];
+            System.out.println(x);
+            System.out.println(x[0]);
+        }
+    }
+    Output :
+    ========
+    [I@we2344]
+    0
+
+    Note : 
+    =======
+    once we create an array, every array element by default initialized with default values, irrespetive of weather it is instance, static or local array
+
+
+
+
+
+
+
