@@ -1,0 +1,83 @@
+var-arg methods (variable number of argument methods) :
+=======================================================
+
+introduced in java 1.5V
+if the is a change in number of arguments, compulsory we should go for new methods.
+It increases length of the code and reduces redability.
+To overcome this problem, some people introduced var-args methods in java 1.5V
+according to this, we can declare a method which can take variable number of arguments.
+Such types of methods are called var-arg methods
+
+Declaration : 
+=============
+We can declare a var-arg method as follows
+
+m1(int...x){
+
+}
+
+We can call this method by passing any number of int values including 0.
+Refer VarArgMethods.java program.
+
+Internally var-arg parameter will be converted into 1 dimentional array.
+Hence, within the var-arg method, we can differentiate the values by using index
+
+We can mix var-arg parameters with normal parameters
+m1(int x,int... y)      --> valid
+m1(String s,double... y)--> valid 
+m1(doubl... x,String s) --> invalid , the last parameter should be var-arg parameter
+If we mix normal paramters with var-arg params then var-arg parameter should be last parameter.
+
+inside var-arg method we can take only one var-arg params and we can't take more than one var-ar params
+m1(int... x,double... y)--> invalid 
+
+inside a class we can't declare var-arg method and corresponding 1 dimentional aray method simultaneously
+otherwise we will get compile time error.
+
+Ex : 
+=====
+
+class Test{
+    public static void m1(int... x){
+
+    }
+    public static void m1(int[] x){
+
+    }
+}
+
+Output : 
+========
+CE : cannot declare both m1(int[]) and m1(int...) in test.
+
+var-arg importance : 
+====================
+
+class Test{
+    public static void m1(){
+        System.out.println(var-arg);
+    }
+    public static void m1(){
+        System.out.println(general);
+    }
+    main(String[] args){
+        m1() -> var-arg mthd;
+        m1(10,20) -> var-arg mthd;
+        m1(10) -> general mthd;
+    }
+}
+In genaral, var-arg method will get least priority ie if no other method matched then only var-arg emthod will get chance.
+It is exactly same as default case inside switch.
+
+equivalance between var-arg params and one-dimentional array.
+=============================================================
+
+case : 1
+========
+m1(int[] x) === m1(int... x)
+Where ever 1 dimentinal array present, we can replace with var-arg parameter.
+main(String[] args) can be replaced with main(String... args)
+
+where ever var-arg paramter present, we can't replace with 1 dimentional array
+m1(int... x) -> m1(int[] x) === invalid replacement
+
